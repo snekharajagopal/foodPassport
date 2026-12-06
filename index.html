@@ -22,7 +22,6 @@
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#mainNavbar"
-           
           >
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -104,6 +103,37 @@
 
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
+
+          <div class="ingredient-options">
+            <h3>Explore by Ingredient</h3>
+            <p>Choose an ingredient to discover recipes.</p>
+
+            <div class="ingredient-buttons">
+              <button
+                type="button"
+                class="btn btn-outline-primary ingredient-btn"
+                data-ingredient="chicken"
+              >
+                Chicken
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary ingredient-btn"
+                data-ingredient="lamb"
+              >
+                Mutton
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary ingredient-btn"
+                data-ingredient="fish"
+              >
+                Seafood
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -159,9 +189,7 @@
             Unable to load recipes. Please try again.
           </div>
 
-          <div class="row g-4" id="recipeContainer">
-            <!-- Recipe cards will appear here -->
-          </div>
+          <div class="row g-4" id="recipeContainer"></div>
         </div>
       </section>
     </main>

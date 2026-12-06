@@ -157,11 +157,14 @@ footer.bg-dark {
   background-color: var(--primary);
   border-color: var(--primary);
 }
+
+
+
 .recipe-card {
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
+    border-radius: 12px;
+    padding: 12px;
     height: 100%;
 }
 
@@ -169,10 +172,11 @@ footer.bg-dark {
     width: 100%;
     height: 220px;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 .recipe-card-body {
-    padding: 20px;
+    padding: 16px 8px 8px;
 }
 
 .recipe-card-body h3 {
@@ -185,3 +189,23 @@ footer.bg-dark {
     margin-bottom: 0;
 }
 
+
+
+.ingredient-options {
+    margin-top: 35px;
+}
+
+.ingredient-options h3 {
+    font-size: 20px;
+}
+
+.ingredient-options p {
+    color: var(--muted);
+}
+
+.ingredient-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
