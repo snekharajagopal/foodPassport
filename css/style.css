@@ -50,45 +50,59 @@ footer.bg-dark {
   background-color: var(--primary) !important;
 }
 
+
+
+
 .hero-section {
-  padding: 80px 0;
-  background-color: var(--surface);
+    padding: 100px 0;
+    background-image:
+        linear-gradient(rgba(20, 43, 59, 0.40), rgba(20, 43, 59, 0.40)),
+        url("../images/hero-food.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-label {
-  color: var(--secondary);
-  font-weight: bold;
-  letter-spacing: 2px;
+    color: #B8E3D8;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .hero-section h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
+    color: white;
+    font-size: 48px;
+    margin-bottom: 20px;
 }
 
 .hero-description {
-  color: var(--muted);
-  max-width: 550px;
-  margin-bottom: 25px;
+    color: white;
+    max-width: 550px;
+    margin-bottom: 25px;
 }
 
-.hero-visual {
-  background-color: var(--primary);
-  color: white;
-  padding: 55px 35px;
-  border-radius: 12px;
-  text-align: center;
+.hero-card {
+    background-color: var(--background);
+    padding: 30px;
+    border-radius: 12px;
 }
 
-.hero-visual p,
-.hero-visual h2 {
-  color: white;
+.hero-card-label {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.hero-visual h2 {
-  font-size: 36px;
-  margin: 20px 0;
+.hero-card h2 {
+    color: var(--primary);
+    font-size: 28px;
 }
+
+.hero-card p {
+    color: var(--text);
+}
+
 
 .section-padding {
   padding: 60px 0;

@@ -1,0 +1,43 @@
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 70px 0;
+  }
+
+  .hero-section h1 {
+    font-size: 38px;
+  }
+
+  .hero-card {
+    margin-top: 35px;
+  }
+
+  .section-padding {
+    padding: 45px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 55px 0;
+  }
+
+  .hero-section h1 {
+    font-size: 32px;
+  }
+
+  .hero-card {
+    padding: 22px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+
+  .hero-section .btn {
+    margin-bottom: 10px;
+  }
+}
