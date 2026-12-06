@@ -220,3 +220,32 @@ footer.bg-dark {
     font-weight: bold;
 }
 
+
+
+
+.recipe-card .btn-outline-primary {
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.recipe-card .btn-outline-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.site-footer {
+    background-color: var(--primary);
+    padding: 25px 0;
+}
+
+.site-footer p {
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.site-footer p:last-child {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
