@@ -1,0 +1,51 @@
+:root {
+  --primary: #173f35;
+  --secondary: #2a9d8f;
+  --accent: #e76f51;
+
+  --background: #f8f5ef;
+  --surface: #ffffff;
+
+  --text: #263746;
+  --muted: #6b7280;
+  --border: #e7e1d7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+p {
+  color: var(--text);
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.navbar.bg-dark {
+  background-color: var(--primary) !important;
+}
+
+footer.bg-dark {
+  background-color: var(--primary) !important;
+}
