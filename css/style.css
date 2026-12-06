@@ -50,59 +50,55 @@ footer.bg-dark {
   background-color: var(--primary) !important;
 }
 
-
-
-
 .hero-section {
-    padding: 100px 0;
-    background-image:
-        linear-gradient(rgba(20, 43, 59, 0.40), rgba(20, 43, 59, 0.40)),
-        url("../images/hero-food.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  padding: 100px 0;
+  background-image:
+    linear-gradient(rgba(20, 43, 59, 0.4), rgba(20, 43, 59, 0.4)),
+    url("../images/hero-food.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .hero-label {
-    color: #B8E3D8;
-    font-weight: bold;
-    letter-spacing: 2px;
+  color: #b8e3d8;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .hero-section h1 {
-    color: white;
-    font-size: 48px;
-    margin-bottom: 20px;
+  color: white;
+  font-size: 48px;
+  margin-bottom: 20px;
 }
 
 .hero-description {
-    color: white;
-    max-width: 550px;
-    margin-bottom: 25px;
+  color: white;
+  max-width: 550px;
+  margin-bottom: 25px;
 }
 
 .hero-card {
-    background-color: var(--background);
-    padding: 30px;
-    border-radius: 12px;
+  background-color: var(--background);
+  padding: 30px;
+  border-radius: 12px;
 }
 
 .hero-card-label {
-    color: var(--secondary);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .hero-card h2 {
-    color: var(--primary);
-    font-size: 28px;
+  color: var(--primary);
+  font-size: 28px;
 }
 
 .hero-card p {
-    color: var(--text);
+  color: var(--text);
 }
-
 
 .section-padding {
   padding: 60px 0;
@@ -158,94 +154,113 @@ footer.bg-dark {
   border-color: var(--primary);
 }
 
-
-
 .recipe-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    height: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  height: 100%;
 }
 
 .recipe-image {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .recipe-card-body {
-    padding: 16px 8px 8px;
+  padding: 16px 8px 8px;
 }
 
 .recipe-card-body h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 10px;
 }
 
 .recipe-card-body p {
-    color: var(--muted);
-    margin-bottom: 0;
+  color: var(--muted);
+  margin-bottom: 0;
 }
 
 .ingredient-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
 
 .ingredient-card {
-    width: 170px;
-    padding: 10px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    text-align: center;
-    cursor: pointer;
+  width: 170px;
+  padding: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
 }
 
 .ingredient-card img {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .ingredient-card span {
-    display: block;
-    margin-top: 10px;
-    color: var(--primary);
-    font-weight: bold;
+  display: block;
+  margin-top: 10px;
+  color: var(--primary);
+  font-weight: bold;
 }
 
-
-
-
 .recipe-card .btn-outline-primary {
-    color: var(--secondary);
-    border-color: var(--secondary);
+  color: var(--secondary);
+  border-color: var(--secondary);
 }
 
 .recipe-card .btn-outline-primary:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.recipe-form {
+  background-color: var(--surface);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 750px;
+}
+
+.recipe-form .form-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.recipe-form .form-control {
+  padding: 12px;
+}
+
+.recipe-form textarea {
+  resize: vertical;
+}
+
+.recipe-card-body p {
+  overflow-wrap: break-word;
 }
 
 .site-footer {
-    background-color: var(--primary);
-    padding: 25px 0;
+  background-color: var(--primary);
+  padding: 25px 0;
 }
 
 .site-footer p {
-    color: #FFFFFF;
-    margin-bottom: 8px;
+  color: #ffffff;
+  margin-bottom: 8px;
 }
 
 .site-footer p:last-child {
-    margin-bottom: 0;
-    font-size: 14px;
+  margin-bottom: 0;
+  font-size: 14px;
 }
-
