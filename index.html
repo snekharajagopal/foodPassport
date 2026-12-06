@@ -47,9 +47,121 @@
     </header>
 
     <main>
-      <section>
-        <h1>FoodPassport</h1>
-        <p>Explore the world, one recipe at a time.</p>
+      
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-7">
+              <p class="hero-label">A WORLD OF FLAVOURS</p>
+
+              <h1>Explore the world, one recipe at a time.</h1>
+
+              <p class="hero-description">
+                Discover delicious recipes from different countries, explore new
+                cuisines and save your favourite meals in one place.
+              </p>
+
+              <a href="#explore-recipes" class="btn btn-primary">
+                Explore Recipes
+              </a>
+
+              <a
+                href="pages/my-cookbook.html"
+                class="btn btn-outline-secondary ms-2"
+              >
+                My Cookbook
+              </a>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="hero-visual">
+                <p>DISCOVER</p>
+                <h2>New tastes.<br />New places.</h2>
+                <p>Start your food journey with FoodPassport.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="section-padding">
+        <div class="container text-center">
+          <h2>Find Your Next Favourite Recipe</h2>
+
+          <p>Search for a dish you would love to prepare.</p>
+
+          <form id="searchForm" class="search-form">
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control"
+              placeholder="Search recipes..."
+            />
+
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </section>
+
+      
+      <section class="section-padding cuisine-section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Explore World Cuisines</h2>
+            <p>
+              Discover flavours and cooking traditions from around the world.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="cuisine-card">
+                <h3>Italian</h3>
+                <p>Explore classic and comforting Italian dishes.</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="cuisine-card">
+                <h3>Indian</h3>
+                <p>Discover rich spices and traditional flavours.</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="cuisine-card">
+                <h3>Mexican</h3>
+                <p>Enjoy colourful and flavourful Mexican food.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="section-padding" id="explore-recipes">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Explore Recipes</h2>
+            <p>Find something delicious to cook today.</p>
+          </div>
+
+          <div id="loadingSpinner" class="text-center d-none">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Loading recipes...</p>
+          </div>
+
+          <div id="errorMessage" class="alert alert-danger d-none">
+            Unable to load recipes. Please try again.
+          </div>
+
+          <div class="row g-4" id="recipeContainer">
+            <!-- Recipe cards will appear here -->
+          </div>
+        </div>
       </section>
     </main>
 
