@@ -44,12 +44,33 @@
       </nav>
     </header>
 
-    <main>
-      <section>
-        <h1>My Cookbook</h1>
-        <p>Your saved and personal recipes in one place.</p>
-      </section>
-    </main>
+    
+<main>
+
+    <section class="section-padding">
+        <div class="container">
+
+            <div class="section-heading">
+                <h1>My Cookbook</h1>
+                <p>Your saved recipes in one place.</p>
+            </div>
+
+            <div id="emptyFavorites" class="text-center">
+                <h3>Your Cookbook is empty!</h3>
+                <p>Explore recipes and save your favourites here.</p>
+                <a href="../index.html" class="btn btn-primary">
+                    Explore Recipes
+                </a>
+            </div>
+
+            <div class="row g-4" id="favoriteContainer">
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
 
     <footer class="bg-dark text-white text-center py-3">
       <div class="container">

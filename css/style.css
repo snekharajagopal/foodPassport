@@ -189,23 +189,34 @@ footer.bg-dark {
     margin-bottom: 0;
 }
 
-
-
-.ingredient-options {
-    margin-top: 35px;
-}
-
-.ingredient-options h3 {
-    font-size: 20px;
-}
-
-.ingredient-options p {
-    color: var(--muted);
-}
-
 .ingredient-buttons {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
+    justify-content: center;
+    gap: 20px;
 }
+
+.ingredient-card {
+    width: 170px;
+    padding: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ingredient-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.ingredient-card span {
+    display: block;
+    margin-top: 10px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
