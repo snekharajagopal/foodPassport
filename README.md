@@ -14,13 +14,13 @@ FoodPassport solves this problem by providing a single platform where users can 
 
 ## Screenshots
 
-### Mobile — 360px
+### Mobile
 ![FoodPassport mobile screenshot](images/mobile.png)
 
-### Tablet — 768px
+### Tablet
 ![FoodPassport tablet screenshot](images/tablet.png)
 
-### Desktop — 1200px
+### Desktop
 ![FoodPassport desktop screenshot](images/desktop.png)
 
 ### Recipe Results
