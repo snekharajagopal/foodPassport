@@ -1,4 +1,10 @@
-import { getRecipes, searchRecipes, filterByIngredient } from "./api.js";
+import {
+  getRecipes,
+  searchRecipes,
+  filterByIngredient,
+  filterByCuisine,
+  getRecipeDetails,
+} from "./api.js";
 
 import {
   getFavorites,
@@ -33,7 +39,9 @@ const personalRecipeContainer = document.getElementById(
   "personalRecipeContainer",
 );
 const emptyPersonalRecipes = document.getElementById("emptyPersonalRecipes");
-
+const recipeDetailsModal = document.getElementById("recipeDetailsModal");
+const recipeDetailsTitle = document.getElementById("recipeDetailsTitle");
+const recipeDetailsBody = document.getElementById("recipeDetailsBody");
 function createRecipeCard(recipe, isCookbook = false) {
   const column = document.createElement("div");
   column.className = "col-md-6 col-lg-4";
@@ -59,7 +67,7 @@ function createRecipeCard(recipe, isCookbook = false) {
 
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "btn btn-outline-primary mt-3";
+  button.className = "btn btn-outline-primary";
 
   if (isCookbook) {
     button.textContent = "Remove from Cookbook";
@@ -76,6 +84,7 @@ function createRecipeCard(recipe, isCookbook = false) {
       displayFavorites();
     });
   } else {
+    button.classList.add("save-recipe-btn");
     const favorites = getFavorites();
 
     const isSaved = favorites.some(function (item) {
@@ -107,9 +116,22 @@ function createRecipeCard(recipe, isCookbook = false) {
     });
   }
 
+  const viewButton = document.createElement("button");
+  viewButton.type = "button";
+  viewButton.className = "btn btn-primary  view-recipe-btn ";
+  viewButton.textContent = "View Recipe";
+  viewButton.dataset.recipeId = recipe.idMeal;
+
   cardBody.appendChild(title);
   cardBody.appendChild(cuisine);
-  cardBody.appendChild(button);
+
+  const buttonGroup = document.createElement("div");
+  buttonGroup.className = "recipe-button-group";
+
+  buttonGroup.appendChild(viewButton);
+  buttonGroup.appendChild(button);
+
+  cardBody.appendChild(buttonGroup);
 
   card.appendChild(image);
   card.appendChild(cardBody);
@@ -184,6 +206,18 @@ ingredientButtons.forEach(function (button) {
       return filterByIngredient(ingredient);
     }, true);
   });
+});
+
+document.addEventListener("click", function (event) {
+  const cuisineButton = event.target.closest(".cuisine-btn");
+
+  if (cuisineButton) {
+    const cuisine = cuisineButton.dataset.cuisine;
+
+    loadRecipes(function () {
+      return filterByCuisine(cuisine);
+    }, true);
+  }
 });
 
 function displayFavorites() {
@@ -331,6 +365,105 @@ function displayPersonalRecipes() {
     personalRecipeContainer.appendChild(column);
   });
 }
+
+async function showRecipeDetails(id) {
+  const modal = new bootstrap.Modal(recipeDetailsModal);
+
+  recipeDetailsTitle.textContent = "Recipe Details";
+  recipeDetailsBody.textContent = "Loading recipe details...";
+
+  modal.show();
+
+  try {
+    const recipe = await getRecipeDetails(id);
+
+    if (!recipe) {
+      recipeDetailsBody.textContent = "Recipe details not found.";
+      return;
+    }
+
+    recipeDetailsTitle.textContent = recipe.strMeal;
+    recipeDetailsBody.innerHTML = "";
+
+    const image = document.createElement("img");
+    image.src = recipe.strMealThumb;
+    image.alt = recipe.strMeal;
+    image.className = "recipe-detail-image";
+
+    recipeDetailsBody.appendChild(image);
+
+    const category = document.createElement("p");
+    category.className = "recipe-detail-info";
+    category.textContent = "Category: " + recipe.strCategory;
+
+    const cuisine = document.createElement("p");
+    cuisine.className = "recipe-detail-info";
+    cuisine.textContent = "Cuisine: " + recipe.strArea;
+
+    recipeDetailsBody.appendChild(category);
+    recipeDetailsBody.appendChild(cuisine);
+
+    const row = document.createElement("div");
+    row.className = "row mt-4";
+
+    const ingredientColumn = document.createElement("div");
+    ingredientColumn.className = "col-md-5";
+
+    const instructionColumn = document.createElement("div");
+    instructionColumn.className = "col-md-7";
+
+    const ingredientHeading = document.createElement("h3");
+    ingredientHeading.textContent = "Ingredients";
+
+    const ingredientList = document.createElement("ul");
+    ingredientList.className = "recipe-ingredient-list";
+
+    for (let i = 1; i <= 20; i++) {
+      const ingredient = recipe["strIngredient" + i];
+      const measurement = recipe["strMeasure" + i];
+
+      if (ingredient && ingredient.trim() !== "") {
+        const listItem = document.createElement("li");
+
+        listItem.textContent =
+          (measurement ? measurement.trim() + " " : "") + ingredient.trim();
+
+        ingredientList.appendChild(listItem);
+      }
+    }
+
+    ingredientColumn.appendChild(ingredientHeading);
+    ingredientColumn.appendChild(ingredientList);
+
+    const instructionHeading = document.createElement("h3");
+    instructionHeading.textContent = "Instructions";
+
+    const instructions = document.createElement("p");
+    instructions.className = "recipe-instructions";
+    instructions.textContent = recipe.strInstructions;
+
+    instructionColumn.appendChild(instructionHeading);
+    instructionColumn.appendChild(instructions);
+
+    row.appendChild(ingredientColumn);
+    row.appendChild(instructionColumn);
+
+    recipeDetailsBody.appendChild(row);
+  } catch (error) {
+    recipeDetailsBody.textContent =
+      "Unable to load recipe details. Please try again.";
+    console.log(error);
+  }
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.classList.contains("view-recipe-btn")) {
+    const recipeId = event.target.dataset.recipeId;
+
+    showRecipeDetails(recipeId);
+  }
+});
+
 if (recipeContainer) {
   loadRecipes(getRecipes);
 }

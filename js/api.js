@@ -39,3 +39,29 @@ export async function filterByIngredient(ingredient) {
 
   return data.meals || [];
 }
+
+export async function filterByCuisine(cuisine) {
+  const response = await fetch(
+    `${API_URL}filter.php?a=${encodeURIComponent(cuisine)}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to filter recipes by cuisine");
+  }
+
+  const data = await response.json();
+
+  return data.meals || [];
+}
+
+export async function getRecipeDetails(id) {
+  const response = await fetch(`${API_URL}lookup.php?i=${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch recipe details");
+  }
+
+  const data = await response.json();
+
+  return data.meals ? data.meals[0] : null;
+}

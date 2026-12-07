@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
-    <header>
+    <header id="home">
       <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
           <a class="navbar-brand" href="index.html">FoodPassport</a>
@@ -47,7 +47,7 @@
       <section class="hero-section">
         <div class="container">
           <div class="row align-items-center">
-            <div class="col-lg-7">
+            <div class="col-lg-8">
               <p class="hero-label">A WORLD OF FLAVOURS</p>
 
               <h1>Explore the world, one recipe at a time.</h1>
@@ -61,27 +61,6 @@
               <a href="#explore-recipes" class="btn btn-primary">
                 Explore Recipes
               </a>
-
-              <a
-                href="pages/my-cookbook.html"
-                class="btn btn-outline-light ms-2"
-              >
-                My Cookbook
-              </a>
-            </div>
-
-            <div class="col-lg-5">
-              <div class="hero-card">
-                <p class="hero-card-label">YOUR NEXT FOOD ADVENTURE</p>
-
-                <h2>A new cuisine is waiting.</h2>
-
-                <p>Find something delicious, save it and make it your own.</p>
-
-                <a href="#explore-recipes" class="btn btn-primary">
-                  Discover Recipes
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -89,16 +68,16 @@
 
       <section class="section-padding">
         <div class="container text-center">
-          <h2>Find Your Next Favourite Recipe</h2>
+          <h2>Search by Recipe Name</h2>
 
-          <p>Search for a dish you would love to prepare.</p>
+          <p>Enter a dish name to find recipes.</p>
 
           <form id="searchForm" class="search-form mb-3">
             <input
               type="text"
               id="searchInput"
               class="form-control"
-              placeholder="Search recipes..."
+              placeholder="e.g. Arrabiata, Chicken Curry..."
             />
 
             <button type="submit" class="btn btn-primary">Search</button>
@@ -143,29 +122,27 @@
       <section class="section-padding cuisine-section">
         <div class="container">
           <div class="section-heading">
-            <h2>Explore World Cuisines</h2>
-            <p>
-              Discover flavours and cooking traditions from around the world.
-            </p>
+            <h2>Explore by Cuisine</h2>
+            <p>Choose a cuisine to discover dishes from around the world.</p>
           </div>
 
           <div class="row g-4">
             <div class="col-md-4">
-              <div class="cuisine-card">
+              <div class="cuisine-card cuisine-btn" data-cuisine="Italian">
                 <h3>Italian</h3>
                 <p>Explore classic and comforting Italian dishes.</p>
               </div>
             </div>
 
             <div class="col-md-4">
-              <div class="cuisine-card">
-                <h3>Indian</h3>
-                <p>Discover rich spices and traditional flavours.</p>
+              <div class="cuisine-card cuisine-btn" data-cuisine="France">
+                <h3>French</h3>
+                <p>Discover classic French dishes and flavours.</p>
               </div>
             </div>
 
             <div class="col-md-4">
-              <div class="cuisine-card">
+              <div class="cuisine-card cuisine-btn" data-cuisine="Mexican">
                 <h3>Mexican</h3>
                 <p>Enjoy colourful and flavourful Mexican food.</p>
               </div>
@@ -197,6 +174,23 @@
       </section>
     </main>
 
+    <div class="modal fade" id="recipeDetailsModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="recipeDetailsTitle">Recipe Details</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body" id="recipeDetailsBody"></div>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <div class="container text-center">
         <p>FoodPassport - World Food Explorer</p>
@@ -204,7 +198,7 @@
         <p>&copy; 2026 Electrovia. All rights reserved.</p>
       </div>
     </footer>
-
+    <a href="#home" class="back-to-top">Back to Top </a>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/app.js"></script>
   </body>
