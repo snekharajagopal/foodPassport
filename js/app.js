@@ -12,8 +12,11 @@ import {
   getPersonalRecipes,
   savePersonalRecipes,
 } from "./storage.js";
+import {
+    validateRecipeForm,
+    validateContactForm
+} from "./validation.js";
 
-import { validateRecipeForm } from "./validation.js";
 
 const recipeContainer = document.getElementById("recipeContainer");
 const loadingSpinner = document.getElementById("loadingSpinner");
@@ -42,6 +45,20 @@ const emptyPersonalRecipes = document.getElementById("emptyPersonalRecipes");
 const recipeDetailsModal = document.getElementById("recipeDetailsModal");
 const recipeDetailsTitle = document.getElementById("recipeDetailsTitle");
 const recipeDetailsBody = document.getElementById("recipeDetailsBody");
+// Contact form elements
+const contactForm = document.getElementById("contactForm");
+
+const contactName = document.getElementById("contactName");
+const contactEmail = document.getElementById("contactEmail");
+const contactPhone = document.getElementById("contactPhone");
+const contactMessage = document.getElementById("contactMessage");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const phoneError = document.getElementById("phoneError");
+const messageError = document.getElementById("messageError");
+
+const contactFormMessage = document.getElementById("contactFormMessage");
 function createRecipeCard(recipe, isCookbook = false) {
   const column = document.createElement("div");
   column.className = "col-md-6 col-lg-4";
@@ -463,7 +480,34 @@ document.addEventListener("click", function (event) {
     showRecipeDetails(recipeId);
   }
 });
+// Contact form submission
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
+        const name = contactName.value;
+        const email = contactEmail.value;
+        const phone = contactPhone.value;
+        const message = contactMessage.value;
+
+        const errors = validateContactForm(name, email, phone, message);
+
+        nameError.textContent = errors.name;
+        emailError.textContent = errors.email;
+        phoneError.textContent = errors.phone;
+        messageError.textContent = errors.message;
+
+        const hasErrors = Object.values(errors).some(error => error !== "");
+
+        if (hasErrors) {
+            contactFormMessage.textContent = "";
+            return;
+        }
+
+        contactFormMessage.textContent = "Thank you! Your feedback has been submitted.";
+        contactForm.reset();
+    });
+}
 if (recipeContainer) {
   loadRecipes(getRecipes);
 }
