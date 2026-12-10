@@ -380,7 +380,45 @@ html {
   background-color: var(--primary);
   color: #ffffff;
 }
+/* Personal Recipe Cards */
 
+.personal-recipe-card {
+    height: 100%;
+    overflow: hidden;
+}
+
+.personal-recipe-category {
+    display: inline-block;
+    background-color: #e5f3ef;
+    color: #173f35;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.personal-recipe-section {
+    background-color: var(--background);
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.personal-recipe-section h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.personal-recipe-text {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+.personal-delete-btn {
+    width: 100%;
+}
 /* Dark Mode */
 
 body.dark-mode {
@@ -443,4 +481,14 @@ body.dark-mode .btn-close {
 /* Buttons */
 body.dark-mode .btn-primary {
     color: #10231c;
+}
+/* Personal Recipe Cards - Dark Mode */
+
+body.dark-mode .personal-recipe-category {
+    background-color: #304c40;
+    color: #ffffff;
+}
+
+body.dark-mode .personal-recipe-section {
+    background-color: #1a2722;
 }
