@@ -172,6 +172,7 @@ function displayRecipes(recipes) {
 }
 
 async function loadRecipes(apiFunction, shouldScroll = false) {
+  recipeContainer.innerHTML = "";
   loadingSpinner.classList.remove("d-none");
   errorMessage.classList.add("d-none");
 
