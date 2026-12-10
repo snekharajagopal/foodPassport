@@ -65,3 +65,14 @@ export async function getRecipeDetails(id) {
 
   return data.meals ? data.meals[0] : null;
 }
+export async function getRandomRecipe() {
+  const response = await fetch(`${API_URL}random.php`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch random recipe");
+  }
+
+  const data = await response.json();
+
+  return data.meals ? data.meals[0] : null;
+}

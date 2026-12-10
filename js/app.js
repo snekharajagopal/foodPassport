@@ -4,6 +4,7 @@ import {
   filterByIngredient,
   filterByCuisine,
   getRecipeDetails,
+  getRandomRecipe,
 } from "./api.js";
 
 import {
@@ -468,7 +469,6 @@ async function showRecipeDetails(id) {
     console.log(error);
   }
 }
-
 document.addEventListener("click", function (event) {
   if (event.target.classList.contains("view-recipe-btn")) {
     const recipeId = event.target.dataset.recipeId;
@@ -507,9 +507,25 @@ if (contactForm) {
 }
 // Dark Mode
 if (themeToggle) {
-    themeToggle.addEventListener("change", function () {
-        document.body.classList.toggle("dark-mode", themeToggle.checked);
-    });
+  themeToggle.addEventListener("change", function () {
+    document.body.classList.toggle("dark-mode", themeToggle.checked);
+  });
+}
+// Surprise Me
+const surpriseBtn = document.getElementById("surpriseBtn");
+
+if (surpriseBtn) {
+  surpriseBtn.addEventListener("click", function () {
+    loadRecipes(async function () {
+      const recipe = await getRandomRecipe();
+
+      if (!recipe) {
+        throw new Error("No random recipe found");
+      }
+
+      return [recipe];
+    }, true);
+  });
 }
 if (recipeContainer) {
   loadRecipes(getRecipes);
