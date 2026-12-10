@@ -13,7 +13,7 @@ import {
   getPersonalRecipes,
   savePersonalRecipes,
 } from "./storage.js";
-import { validateRecipeForm, validateContactForm } from "./validation.js";
+import { validateRecipeForm } from "./validation.js";
 const themeToggle = document.getElementById("themeToggle");
 const recipeContainer = document.getElementById("recipeContainer");
 const loadingSpinner = document.getElementById("loadingSpinner");
@@ -42,20 +42,7 @@ const emptyPersonalRecipes = document.getElementById("emptyPersonalRecipes");
 const recipeDetailsModal = document.getElementById("recipeDetailsModal");
 const recipeDetailsTitle = document.getElementById("recipeDetailsTitle");
 const recipeDetailsBody = document.getElementById("recipeDetailsBody");
-// Contact form elements
-const contactForm = document.getElementById("contactForm");
 
-const contactName = document.getElementById("contactName");
-const contactEmail = document.getElementById("contactEmail");
-const contactPhone = document.getElementById("contactPhone");
-const contactMessage = document.getElementById("contactMessage");
-
-const nameError = document.getElementById("nameError");
-const emailError = document.getElementById("emailError");
-const phoneError = document.getElementById("phoneError");
-const messageError = document.getElementById("messageError");
-
-const contactFormMessage = document.getElementById("contactFormMessage");
 function createRecipeCard(recipe, isCookbook = false) {
   const column = document.createElement("div");
   column.className = "col-md-6 col-lg-4";
@@ -303,106 +290,106 @@ if (personalRecipeForm) {
 }
 
 function displayPersonalRecipes() {
-    if (!personalRecipeContainer) {
-        return;
+  if (!personalRecipeContainer) {
+    return;
+  }
+
+  const recipes = getPersonalRecipes();
+
+  personalRecipeContainer.innerHTML = "";
+
+  if (recipes.length === 0) {
+    emptyPersonalRecipes.classList.remove("d-none");
+    return;
+  }
+
+  emptyPersonalRecipes.classList.add("d-none");
+
+  recipes.forEach(function (recipe) {
+    const column = document.createElement("div");
+    column.className = "col-md-6 col-lg-4";
+
+    const card = document.createElement("div");
+    card.className = "recipe-card personal-recipe-card";
+
+    if (recipe.strMealThumb) {
+      const image = document.createElement("img");
+      image.src = recipe.strMealThumb;
+      image.alt = recipe.strMeal;
+      image.className = "recipe-image";
+
+      card.appendChild(image);
     }
 
-    const recipes = getPersonalRecipes();
+    const cardBody = document.createElement("div");
+    cardBody.className = "recipe-card-body";
 
-    personalRecipeContainer.innerHTML = "";
+    // Recipe name
+    const title = document.createElement("h3");
+    title.textContent = recipe.strMeal;
 
-    if (recipes.length === 0) {
-        emptyPersonalRecipes.classList.remove("d-none");
-        return;
-    }
+    // Cuisine category
+    const category = document.createElement("span");
+    category.className = "personal-recipe-category";
+    category.textContent = recipe.strArea;
 
-    emptyPersonalRecipes.classList.add("d-none");
+    // Ingredients section
+    const ingredientSection = document.createElement("div");
+    ingredientSection.className = "personal-recipe-section";
 
-    recipes.forEach(function (recipe) {
-        const column = document.createElement("div");
-        column.className = "col-md-6 col-lg-4";
+    const ingredientHeading = document.createElement("h4");
+    ingredientHeading.textContent = "Ingredients";
 
-        const card = document.createElement("div");
-        card.className = "recipe-card personal-recipe-card";
+    const ingredients = document.createElement("p");
+    ingredients.className = "personal-recipe-text";
+    ingredients.textContent = recipe.strIngredientDetails;
 
-        if (recipe.strMealThumb) {
-            const image = document.createElement("img");
-            image.src = recipe.strMealThumb;
-            image.alt = recipe.strMeal;
-            image.className = "recipe-image";
+    ingredientSection.appendChild(ingredientHeading);
+    ingredientSection.appendChild(ingredients);
 
-            card.appendChild(image);
-        }
+    // Instructions section
+    const instructionSection = document.createElement("div");
+    instructionSection.className = "personal-recipe-section";
 
-        const cardBody = document.createElement("div");
-        cardBody.className = "recipe-card-body";
+    const instructionHeading = document.createElement("h4");
+    instructionHeading.textContent = "Instructions";
 
-        // Recipe name
-        const title = document.createElement("h3");
-        title.textContent = recipe.strMeal;
+    const instructions = document.createElement("p");
+    instructions.className = "personal-recipe-text";
+    instructions.textContent = recipe.strInstructions;
 
-        // Cuisine category
-        const category = document.createElement("span");
-        category.className = "personal-recipe-category";
-        category.textContent = recipe.strArea;
+    instructionSection.appendChild(instructionHeading);
+    instructionSection.appendChild(instructions);
 
-        // Ingredients section
-        const ingredientSection = document.createElement("div");
-        ingredientSection.className = "personal-recipe-section";
+    // Delete button
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "btn btn-outline-danger personal-delete-btn";
+    removeButton.textContent = "Delete Recipe";
 
-        const ingredientHeading = document.createElement("h4");
-        ingredientHeading.textContent = "Ingredients";
+    removeButton.addEventListener("click", function () {
+      let updatedRecipes = getPersonalRecipes();
 
-        const ingredients = document.createElement("p");
-        ingredients.className = "personal-recipe-text";
-        ingredients.textContent = recipe.strIngredientDetails;
+      updatedRecipes = updatedRecipes.filter(function (item) {
+        return item.idMeal !== recipe.idMeal;
+      });
 
-        ingredientSection.appendChild(ingredientHeading);
-        ingredientSection.appendChild(ingredients);
+      savePersonalRecipes(updatedRecipes);
 
-        // Instructions section
-        const instructionSection = document.createElement("div");
-        instructionSection.className = "personal-recipe-section";
-
-        const instructionHeading = document.createElement("h4");
-        instructionHeading.textContent = "Instructions";
-
-        const instructions = document.createElement("p");
-        instructions.className = "personal-recipe-text";
-        instructions.textContent = recipe.strInstructions;
-
-        instructionSection.appendChild(instructionHeading);
-        instructionSection.appendChild(instructions);
-
-        // Delete button
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "btn btn-outline-danger personal-delete-btn";
-        removeButton.textContent = "Delete Recipe";
-
-        removeButton.addEventListener("click", function () {
-            let updatedRecipes = getPersonalRecipes();
-
-            updatedRecipes = updatedRecipes.filter(function (item) {
-                return item.idMeal !== recipe.idMeal;
-            });
-
-            savePersonalRecipes(updatedRecipes);
-
-            displayPersonalRecipes();
-        });
-
-        cardBody.appendChild(title);
-        cardBody.appendChild(category);
-        cardBody.appendChild(ingredientSection);
-        cardBody.appendChild(instructionSection);
-        cardBody.appendChild(removeButton);
-
-        card.appendChild(cardBody);
-        column.appendChild(card);
-
-        personalRecipeContainer.appendChild(column);
+      displayPersonalRecipes();
     });
+
+    cardBody.appendChild(title);
+    cardBody.appendChild(category);
+    cardBody.appendChild(ingredientSection);
+    cardBody.appendChild(instructionSection);
+    cardBody.appendChild(removeButton);
+
+    card.appendChild(cardBody);
+    column.appendChild(card);
+
+    personalRecipeContainer.appendChild(column);
+  });
 }
 
 async function showRecipeDetails(id) {
@@ -501,35 +488,6 @@ document.addEventListener("click", function (event) {
     showRecipeDetails(recipeId);
   }
 });
-// Contact form submission
-if (contactForm) {
-  contactForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const name = contactName.value;
-    const email = contactEmail.value;
-    const phone = contactPhone.value;
-    const message = contactMessage.value;
-
-    const errors = validateContactForm(name, email, phone, message);
-
-    nameError.textContent = errors.name;
-    emailError.textContent = errors.email;
-    phoneError.textContent = errors.phone;
-    messageError.textContent = errors.message;
-
-    const hasErrors = Object.values(errors).some((error) => error !== "");
-
-    if (hasErrors) {
-      contactFormMessage.textContent = "";
-      return;
-    }
-
-    contactFormMessage.textContent =
-      "Thank you! Your feedback has been submitted.";
-    contactForm.reset();
-  });
-}
 // Dark Mode
 if (themeToggle) {
   themeToggle.addEventListener("change", function () {

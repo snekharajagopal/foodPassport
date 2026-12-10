@@ -3,52 +3,33 @@ export function validateRecipeForm(name, category, ingredients, instructions) {
     return "Please enter a recipe name.";
   }
 
+  if (name.trim().length < 3) {
+    return "Recipe name must contain at least 3 characters.";
+  }
+
   if (category.trim() === "") {
     return "Please enter a cuisine or category.";
+  }
+
+  if (category.trim().length < 2) {
+    return "Category must contain at least 2 characters.";
   }
 
   if (ingredients.trim() === "") {
     return "Please enter the ingredients.";
   }
 
+  if (ingredients.trim().length < 5) {
+    return "Please enter more details about the ingredients.";
+  }
+
   if (instructions.trim() === "") {
     return "Please enter the instructions.";
   }
 
+  if (instructions.trim().length < 10) {
+    return "Instructions must contain at least 10 characters.";
+  }
+
   return "";
-}
-export function validateContactForm(name, email, phone, message) {
-  const errors = {
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  };
-
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phonePattern = /^\+?[0-9\s-]{7,15}$/;
-
-  if (name.trim() === "") {
-    errors.name = "Please enter your name.";
-  } else if (name.trim().length < 3) {
-    errors.name = "Name must contain at least 3 characters.";
-  }
-
-  if (email.trim() === "") {
-    errors.email = "Please enter your email address.";
-  } else if (!emailPattern.test(email.trim())) {
-    errors.email = "Please enter a valid email address.";
-  }
-
-  if (phone.trim() !== "" && !phonePattern.test(phone.trim())) {
-    errors.phone = "Please enter a valid phone number.";
-  }
-
-  if (message.trim() === "") {
-    errors.message = "Please enter your message.";
-  } else if (message.trim().length < 10) {
-    errors.message = "Message must contain at least 10 characters.";
-  }
-
-  return errors;
 }
