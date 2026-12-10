@@ -12,12 +12,8 @@ import {
   getPersonalRecipes,
   savePersonalRecipes,
 } from "./storage.js";
-import {
-    validateRecipeForm,
-    validateContactForm
-} from "./validation.js";
-
-
+import { validateRecipeForm, validateContactForm } from "./validation.js";
+const themeToggle = document.getElementById("themeToggle");
 const recipeContainer = document.getElementById("recipeContainer");
 const loadingSpinner = document.getElementById("loadingSpinner");
 const errorMessage = document.getElementById("errorMessage");
@@ -482,30 +478,37 @@ document.addEventListener("click", function (event) {
 });
 // Contact form submission
 if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-        const name = contactName.value;
-        const email = contactEmail.value;
-        const phone = contactPhone.value;
-        const message = contactMessage.value;
+    const name = contactName.value;
+    const email = contactEmail.value;
+    const phone = contactPhone.value;
+    const message = contactMessage.value;
 
-        const errors = validateContactForm(name, email, phone, message);
+    const errors = validateContactForm(name, email, phone, message);
 
-        nameError.textContent = errors.name;
-        emailError.textContent = errors.email;
-        phoneError.textContent = errors.phone;
-        messageError.textContent = errors.message;
+    nameError.textContent = errors.name;
+    emailError.textContent = errors.email;
+    phoneError.textContent = errors.phone;
+    messageError.textContent = errors.message;
 
-        const hasErrors = Object.values(errors).some(error => error !== "");
+    const hasErrors = Object.values(errors).some((error) => error !== "");
 
-        if (hasErrors) {
-            contactFormMessage.textContent = "";
-            return;
-        }
+    if (hasErrors) {
+      contactFormMessage.textContent = "";
+      return;
+    }
 
-        contactFormMessage.textContent = "Thank you! Your feedback has been submitted.";
-        contactForm.reset();
+    contactFormMessage.textContent =
+      "Thank you! Your feedback has been submitted.";
+    contactForm.reset();
+  });
+}
+// Dark Mode
+if (themeToggle) {
+    themeToggle.addEventListener("change", function () {
+        document.body.classList.toggle("dark-mode", themeToggle.checked);
     });
 }
 if (recipeContainer) {
