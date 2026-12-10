@@ -56,20 +56,37 @@ const phoneError = document.getElementById("phoneError");
 const messageError = document.getElementById("messageError");
 
 const contactFormMessage = document.getElementById("contactFormMessage");
-function createRecipeCard(recipe, isCookbook = false) {
+
+function createRecipeCardContainer(recipe) {
   const column = document.createElement("div");
   column.className = "col-md-6 col-lg-4";
 
   const card = document.createElement("div");
   card.className = "recipe-card";
 
-  const image = document.createElement("img");
-  image.src = recipe.strMealThumb;
-  image.alt = recipe.strMeal;
-  image.className = "recipe-image";
+  if (recipe.strMealThumb) {
+    const image = document.createElement("img");
+    image.src = recipe.strMealThumb;
+    image.alt = recipe.strMeal;
+    image.className = "recipe-image";
+
+    card.appendChild(image);
+  }
 
   const cardBody = document.createElement("div");
   cardBody.className = "recipe-card-body";
+
+  card.appendChild(cardBody);
+  column.appendChild(card);
+
+  return {
+    column: column,
+    cardBody: cardBody
+  };
+}
+
+function createRecipeCard(recipe, isCookbook = false) {
+  const { column, cardBody } = createRecipeCardContainer(recipe);
 
   const title = document.createElement("h3");
   title.textContent = recipe.strMeal;
@@ -146,11 +163,6 @@ function createRecipeCard(recipe, isCookbook = false) {
   buttonGroup.appendChild(button);
 
   cardBody.appendChild(buttonGroup);
-
-  card.appendChild(image);
-  card.appendChild(cardBody);
-
-  column.appendChild(card);
 
   return column;
 }
@@ -320,23 +332,7 @@ function displayPersonalRecipes() {
   emptyPersonalRecipes.classList.add("d-none");
 
   recipes.forEach(function (recipe) {
-    const column = document.createElement("div");
-    column.className = "col-md-6 col-lg-4";
-
-    const card = document.createElement("div");
-    card.className = "recipe-card";
-
-    if (recipe.strMealThumb) {
-      const image = document.createElement("img");
-      image.src = recipe.strMealThumb;
-      image.alt = recipe.strMeal;
-      image.className = "recipe-image";
-
-      card.appendChild(image);
-    }
-
-    const cardBody = document.createElement("div");
-    cardBody.className = "recipe-card-body";
+    const { column, cardBody } = createRecipeCardContainer(recipe);
 
     const title = document.createElement("h3");
     title.textContent = recipe.strMeal;
@@ -372,10 +368,6 @@ function displayPersonalRecipes() {
     cardBody.appendChild(ingredients);
     cardBody.appendChild(instructions);
     cardBody.appendChild(removeButton);
-
-    card.appendChild(cardBody);
-
-    column.appendChild(card);
 
     personalRecipeContainer.appendChild(column);
   });
