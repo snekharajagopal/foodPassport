@@ -1,13 +1,14 @@
 :root {
   --primary: #173f35;
-  --secondary: #2a9d8f;
+  --secondary: #176b5b;
   --accent: #e76f51;
 
   --background: #f8f5ef;
   --surface: #ffffff;
 
   --text: #263746;
-  --muted: #6b7280;
+
+  --muted: #626b75;
   --border: #e7e1d7;
 }
 
@@ -48,9 +49,6 @@ a {
   background-color: var(--primary) !important;
 }
 
-footer.bg-dark {
-  background-color: var(--primary) !important;
-}
 
 .hero-section {
   padding: 100px 0;

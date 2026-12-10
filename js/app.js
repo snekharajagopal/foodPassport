@@ -52,7 +52,7 @@ function createRecipeCard(recipe, isCookbook = false) {
 
   const image = document.createElement("img");
   image.src = recipe.strMealThumb;
-  image.alt = recipe.strMeal;
+  image.alt = "";
   image.className = "recipe-image";
 
   const cardBody = document.createElement("div");
@@ -315,7 +315,7 @@ function displayPersonalRecipes() {
     if (recipe.strMealThumb) {
       const image = document.createElement("img");
       image.src = recipe.strMealThumb;
-      image.alt = recipe.strMeal;
+      image.alt = "";
       image.className = "recipe-image";
 
       card.appendChild(image);
@@ -413,7 +413,7 @@ async function showRecipeDetails(id) {
 
     const image = document.createElement("img");
     image.src = recipe.strMealThumb;
-    image.alt = recipe.strMeal;
+    image.alt = "";
     image.className = "recipe-detail-image";
 
     recipeDetailsBody.appendChild(image);
