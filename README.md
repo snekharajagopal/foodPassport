@@ -15,16 +15,16 @@ FoodPassport solves this problem by providing a single platform where users can 
 ## Screenshots
 
 ### Mobile
-![FoodPassport mobile screenshot](images/mobile.png)
+![FoodPassport mobile screenshot](docs/screenshots/mobile.png)
 
 ### Tablet
-![FoodPassport tablet screenshot](images/tablet.png)
+![FoodPassport tablet screenshot](docs/screenshots/tablet.png)
 
 ### Desktop
-![FoodPassport desktop screenshot](images/desktop.png)
+![FoodPassport desktop screenshot](docs/screenshots/desktop.png)
 
 ### Recipe Results
-![Recipe Results](images/receipe-results.png)
+![Recipe Results](docs/screenshots/receipe-results.png)
 
 ## Features
 
